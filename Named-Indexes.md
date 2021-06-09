@@ -4,7 +4,7 @@ Multiple indexes can be used to store and match filters in an independant way, u
 
 This option can be used to organize filters in different, independant search scopes.
 
-# Examples
+# Example
 
 ```js
 const { Koncorde } = import 'koncorde';
