@@ -67,7 +67,7 @@ Test for the existence of a key in an object, or of a scalar in an array.
 (see [nested field syntax](https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#nested-properties))
 
 `exists: 'nested.array[value]'`
-(see [array value syntax])(https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#array-values)
+(see [array value syntax](https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#array-values))
 
 The following syntax is deprecated since Koncorde 1.2, and supported for backward compatibility only:
 
