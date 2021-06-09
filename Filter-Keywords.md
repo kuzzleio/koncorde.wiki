@@ -1,5 +1,7 @@
 This section documents all the matching keywords accepted in Koncorde's filters.
 
+Table of content:
+
 - [equals](#equals)
 - [exists](#exists)
 - [geoBoundingBox](#geoboundingbox)
