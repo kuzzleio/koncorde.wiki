@@ -1,8 +1,8 @@
 Filter identifiers are unique hashes, dependant on the following:
 
-* filters in their [canonicalized form](https://en.wikipedia.org/wiki/Canonicalization) (see the Architecture documentation)
-* a seed (see the Koncorde constructor documentation)
-* (OPTIONAL) the index scope (see the Indexes documentation)
+* filters in their [canonicalized representation](https://github.com/kuzzleio/koncorde/wiki/Technical-Documentation:-Architecture)
+* a seed (see the Koncorde [constructor](https://github.com/kuzzleio/koncorde/wiki/API-Reference#constructor) documentation)
+* (OPTIONAL) the index scope (see the [Indexes](https://github.com/kuzzleio/koncorde/wiki/Named-Indexes) documentation)
 
 This means that:
 
