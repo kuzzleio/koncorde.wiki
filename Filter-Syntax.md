@@ -1,24 +1,32 @@
-This section documents all the matching keywords accepted in Koncorde's filters.
+This section documents how to write and use Koncorde filters.
 
-Table of content:
+**Table of Contents**
 
-- [equals](#equals)
-- [exists](#exists)
-- [geoBoundingBox](#geoboundingbox)
-- [geoDistance](#geodistance)
-- [geoDistanceRange](#geodistancerange)
-- [geoPolygon](#geopolygon)
-- [in](#in)
-- [missing](#missing)
-- [range](#range)
-- [regexp](#regexp)
+- [Keywords](#keywords)
+  - [equals](#equals)
+  - [exists](#exists)
+  - [geoBoundingBox](#geoboundingbox)
+  - [geoDistance](#geodistance)
+  - [geoDistanceRange](#geodistancerange)
+  - [geoPolygon](#geopolygon)
+  - [in](#in)
+  - [missing](#missing)
+  - [range](#range)
+  - [regexp](#regexp)
+- [Operands](#operands)
+  - [and](#and)
+  - [bool](#bool)
+  - [not](#not)
+  - [or](#or)
 
-# equals
+# Keywords
+
+## equals
 
 Matches attributes using strict equality.  
 The tested attribute must be a scalar (number, string or boolean), and of the same type than the provided filter value.
 
-## Syntax
+### Syntax
 
 ```
 equals: {
@@ -26,7 +34,7 @@ equals: {
 }
 ```
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -49,11 +57,11 @@ The following filter validates the first document:
 }
 ```
 
-# exists
+## exists
 
 Test for the existence of a key in an object, or of a scalar in an array.  
 
-## Syntax
+### Syntax
 
 `exists: 'nested.field.path'`
 (see [nested field syntax](https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#nested-properties))
@@ -66,7 +74,7 @@ The following syntax is deprecated since Koncorde 1.2, and supported for backwar
 `exists: { field: 'nested.field.path' }`
 
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -102,7 +110,7 @@ And this filter validates the second document:
 }
 ```
 
-# geoBoundingBox
+## geoBoundingBox
 
 Filter documents containing a geographical point confined within a provided bounding box:
 
@@ -115,7 +123,7 @@ A bounding box is a 2D box that can be defined using either of the following for
 
 The bounding box description must be stored in an attribute, named after the geographical point to be tested in future documents.
 
-## Syntax
+### Syntax
 
 ```
 geoBoundingBox: { 
@@ -125,7 +133,7 @@ geoBoundingBox: {
 }
 ```
 
-## Bounding box description
+### Bounding box description
 
 All of the following syntaxes below are accepted, and they describe the same bounding box, with the following properties:
 
@@ -155,7 +163,7 @@ All of the following syntaxes below are accepted, and they describe the same bou
 }
 ```
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -193,7 +201,7 @@ The following filter will match the second document only:
 }
 ```
 
-# geoDistance
+## geoDistance
 
 Filter documents containing a geographical point, whose position is within a distance radius centered around a provided point of origin:
 
@@ -204,7 +212,7 @@ A `geoDistance` filter contains the following properties:
 * a [geopoint]() defining the point of origin. This geopoint attribute must be named after the geographical point to test in future documents
 * a `distance` parameter in [geodistance format]()
 
-## Syntax
+### Syntax
 
 ```
 geoDistance: {
@@ -215,7 +223,7 @@ geoDistance: {
 }
 ```
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -252,7 +260,7 @@ The following filter will match the second document only:
 }
 ```
 
-# geoDistanceRange
+## geoDistanceRange
 
 Filter documents containing a geographical point, whose position is within a distance range from a given point of origin:
 
@@ -264,7 +272,7 @@ A `geoDistanceRange` filter contains the following properties:
 * a `from` attribute, describing the minimum distance from the center point, using a [geodistance format]()
 * a `to` attribute, describing the maximum distance from the center point, using a [geodistance format]()
 
-## Syntax
+### Syntax
 
 ```
 geoDistanceRange: {
@@ -276,7 +284,7 @@ geoDistanceRange: {
 }
 ```
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -311,7 +319,7 @@ The following filter will match the second document only:
 }
 ```
 
-# geoPolygon
+## geoPolygon
 
 Filter documents containing a geographical point, confined within a polygon of an arbitrary number of sides:
 
@@ -323,7 +331,7 @@ Koncorde automatically closes geopolygons.
 
 Different geopoint formats can be used to describe different corners of a polygon.
 
-## Syntax
+### Syntax
 
 ```
 geoPolygon: {
@@ -333,7 +341,7 @@ geoPolygon: {
 }
 ```
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -374,15 +382,15 @@ The following filter will match the second document only:
 }
 ```
 
-# in
+## in
 
 Like [equals](#equals), but accepts an array of possible scalar values to be tested.
 
-## Syntax
+### Syntax
 
 `in: { <field name>: <array of values> }`
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -409,11 +417,11 @@ The following filter validates the first two documents:
 }
 ```
 
-# missing
+## missing
 
 A filter matching documents either with a missing field in an object, or with a missing value in an array.
 
-## Syntax
+### Syntax
 
 `missing: 'nested.field.path'`
 (see [nested field syntax](https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#nested-properties))
@@ -426,7 +434,7 @@ The following syntax is deprecated since Koncorde 1.2, and supported for backwar
 `missing: { field: 'nested.field.path' }`
 
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -462,7 +470,7 @@ And this filter validates the first document:
 }
 ```
 
-# range
+## range
 
 Filters documents with number attributes within a provided interval.
 
@@ -475,7 +483,7 @@ A range can be defined with at least one of the following arguments:
 
 Ranges can be either bounded or half-bounded.
 
-## Syntax 
+### Syntax 
 
 ```
 range: {
@@ -488,7 +496,7 @@ range: {
 }
 ```
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -528,13 +536,13 @@ The following filter validates the last two documents:
 }
 ```
 
-# regexp
+## regexp
 
 The `regexp` filter matches attributes using either [RE2](https://github.com/google/re2) (by default), or [PCREs](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions).
 
 See Koncorde's [constructor]() options to know how to choose the regexp engine.
 
-## Syntax
+### Syntax
 
 A `regexp` filter has the following structure, splitting the usual `/pattern/flags` into two parts:
 
@@ -555,7 +563,7 @@ If you don't need any modifier flag, then you may also use the following simplif
   }
 ```
 
-## Example
+### Example
 
 Given the following documents:
 
@@ -580,5 +588,197 @@ The following filter validates the first document:
       flags: 'i'
     }
   }
+}
+```
+
+# Operands
+
+Operands allow to compose complex filters. 
+
+## and
+
+The `and` filter takes an array of filter objects, combining them with AND operands.
+
+### Syntax
+
+`and: Object[]`
+
+### Example
+
+Given the following documents:
+
+```javascript
+{
+  firstName: 'Grace',
+  lastName: 'Hopper',
+  city: 'NYC',
+  hobby: 'computer'
+},
+{
+  firstName: 'Ada',
+  lastName: 'Lovelace',
+  city: 'London',
+  hobby: 'computer'
+}
+```
+
+The following filter validates the first document:
+
+```javascript
+{
+  and: [
+    { equals: { city: 'NYC' } },
+    { equals: { hobby: 'computer' } }
+  ]
+}
+```
+
+## bool
+
+A filter matching documents matching boolean combinations of other queries.
+
+This operand accepts at least one of the following attributes:
+
+* `must`: all listed conditions must be `true`
+* `must_not`: all listed conditions must be `false`
+* `should`: at least one of the listed condition must be `true`
+* `should_not`: at least one of the listed condition must be `false`
+
+
+### Syntax
+
+```
+bool: {
+  [must]: Object[],
+  [must_not]: Object[],
+  [should]: Object[],
+  [should_not]: Object[]
+}
+```
+
+### Example
+
+Given the following documents:
+
+```javascript
+{
+  firstName: 'Grace',
+  lastName: 'Hopper',
+  age: 85,
+  city: 'NYC',
+  hobby: 'computer'
+},
+{
+  firstName: 'Ada',
+  lastName: 'Lovelace',
+  age: 36
+  city: 'London',
+  hobby: 'computer'
+},
+{
+  firstName: 'Marie',
+  lastName: 'Curie',
+  age: 55,
+  city: 'Paris',
+  hobby: 'radium'
+}
+```
+
+The following filter validates the second document:
+
+```javascript
+{
+  bool: {
+    must : [
+      { in : { firstName : ['Grace', 'Ada'] } },
+      { range: { age: { gte: 36, lt: 85 } } }
+    ],
+    'must_not' : [
+      { equals: { city: 'NYC' } }
+    ],
+    should : [
+      { equals : { hobby : 'computer' } },
+      { exists : 'lastName' }
+    ]
+  }
+}
+```
+
+## not
+
+The `not` filter inverts a matching result.
+
+### Syntax
+
+`not: Object`
+
+### Example
+
+Given the following documents:
+
+```javascript
+{
+  firstName: 'Grace',
+  lastName: 'Hopper',
+  city: 'NYC',
+  hobby: 'computer'
+},
+{
+  firstName: 'Ada',
+  lastName: 'Lovelace',
+  city: 'London',
+  hobby: 'computer'
+}
+```
+
+The following filter validates the first document:
+
+```javascript
+{
+  not: { equals: { city: 'London' } }
+}
+```
+
+## or
+
+The `or` filter takes an array containing filter objects, combining them using OR operands.
+
+### Syntax
+
+`or: <array>`
+
+### Example
+
+Given the following documents:
+
+```javascript
+{
+  firstName: 'Grace',
+  lastName: 'Hopper',
+  city: 'NYC',
+  hobby: 'computer'
+},
+{
+  firstName: 'Ada',
+  lastName: 'Lovelace',
+  city: 'London',
+  hobby: 'computer'
+},
+{
+  firstName: 'Marie',
+  lastName: 'Curie',
+  city: 'Paris',
+  hobby: 'radium'
+}
+```
+
+The following filter validates the first two documents:
+
+```javascript
+{
+  or: [
+    { equals: { city: 'NYC' } },
+    { equals: { city: 'London' } }
+  ]
 }
 ```
