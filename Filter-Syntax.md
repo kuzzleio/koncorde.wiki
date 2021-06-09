@@ -209,8 +209,8 @@ Filter documents containing a geographical point, whose position is within a dis
 
 A `geoDistance` filter contains the following properties:
 
-* a geopoint ([accepted formats](https://github.com/kuzzleio/koncorde/wiki/API-Reference#convertgeopoint) defining the point of origin. This geopoint attribute must be named after the geographical point to test in future documents
-* a `distance` parameter ([accepted formats](https://github.com/kuzzleio/koncorde/wiki/API-Reference#convertgeopoint))
+* a geopoint ([accepted formats](https://github.com/kuzzleio/koncorde/wiki/API-Reference#convertgeopoint)) defining the point of origin. This geopoint attribute must be named after the geographical point to test in future documents
+* a `distance` parameter ([accepted formats](https://github.com/kuzzleio/koncorde/wiki/API-Reference#convertdistance))
 
 ### Syntax
 
