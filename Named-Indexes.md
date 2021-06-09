@@ -19,8 +19,8 @@ const defid = engine.register(filter);
 const idx1id = engine.register(filter, 'index1');
 const idx2id = engine.register(filter, 'index2');
 
-// Prints (different filter IDs because the filter is stored
-// in different indexes):
+// Prints different filter IDs because the filter is stored
+// in different indexes:
 // {
 //   defid: '24f181026bb02ac7aff32dd3b9c1c4d5',
 //   idx1id: '14b092e24a86567ca6c883a063e305b4',
