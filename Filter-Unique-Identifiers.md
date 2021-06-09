@@ -1,5 +1,3 @@
-# Filter Unique Identifiers
-
 Filter identifiers are unique hashes, dependant on the following:
 
 * filters in their [canonicalized form](https://en.wikipedia.org/wiki/Canonicalization) (see the Architecture documentation)
