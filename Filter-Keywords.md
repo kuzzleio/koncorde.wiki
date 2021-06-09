@@ -1,5 +1,16 @@
 This section documents all the matching keywords accepted in Koncorde's filters.
 
+- [equals](#equals)
+- [exists](#exists)
+- [geoBoundingBox](#geoboundingbox)
+- [geoDistance](#geodistance)
+- [geoDistanceRange](#geodistancerange)
+- [geoPolygon](#geopolygon)
+- [in](#in)
+- [missing](#missing)
+- [range](#range)
+- [regexp](#regexp)
+
 # equals
 
 Matches attributes using strict equality.  
