@@ -210,7 +210,7 @@ Filter documents containing a geographical point, whose position is within a dis
 A `geoDistance` filter contains the following properties:
 
 * a geopoint ([accepted formats](https://github.com/kuzzleio/koncorde/wiki/API-Reference#convertgeopoint) defining the point of origin. This geopoint attribute must be named after the geographical point to test in future documents
-* a `distance` parameter (accepted formats (https://github.com/kuzzleio/koncorde/wiki/API-Reference#convertgeopoint))
+* a `distance` parameter ([accepted formats](https://github.com/kuzzleio/koncorde/wiki/API-Reference#convertgeopoint))
 
 ### Syntax
 
@@ -427,7 +427,7 @@ A filter matching documents either with a missing field in an object, or with a 
 (see [nested field syntax](https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#nested-properties))
 
 `missing: 'nested.array[value]'`
-(see [array value syntax])(https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#array-values)
+(see [array value syntax](https://github.com/kuzzleio/koncorde/wiki/Nested-Fields-&-Array-Values#array-values)
 
 The following syntax is deprecated since Koncorde 1.2, and supported for backward compatibility only:
 
