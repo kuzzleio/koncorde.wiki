@@ -209,8 +209,8 @@ Filter documents containing a geographical point, whose position is within a dis
 
 A `geoDistance` filter contains the following properties:
 
-* a [geopoint]() defining the point of origin. This geopoint attribute must be named after the geographical point to test in future documents
-* a `distance` parameter in [geodistance format]()
+* a [geopoint](https://docs.kuzzle.io/core/2/api/koncorde-filters-syntax/geo-space/#geopoints) defining the point of origin. This geopoint attribute must be named after the geographical point to test in future documents
+* a `distance` parameter in [geodistance format](https://docs.kuzzle.io/core/2/api/koncorde-filters-syntax/geo-space/#geodistances)
 
 ### Syntax
 
@@ -268,9 +268,9 @@ Filter documents containing a geographical point, whose position is within a dis
 
 A `geoDistanceRange` filter contains the following properties:
 
-* a [geopoint]() defining the center point of the distance range. This geopoint attribute must be named after the geographical point to test in future documents
-* a `from` attribute, describing the minimum distance from the center point, using a [geodistance format]()
-* a `to` attribute, describing the maximum distance from the center point, using a [geodistance format]()
+* a [geopoint](https://docs.kuzzle.io/core/2/api/koncorde-filters-syntax/geo-space/#geopoints) defining the center point of the distance range. This geopoint attribute must be named after the geographical point to test in future documents
+* a `from` attribute, describing the minimum distance from the center point, using a [geodistance format](https://docs.kuzzle.io/core/2/api/koncorde-filters-syntax/geo-space/#geodistances)
+* a `to` attribute, describing the maximum distance from the center point, using a [geodistance format](https://docs.kuzzle.io/core/2/api/koncorde-filters-syntax/geo-space/#geodistances)
 
 ### Syntax
 
@@ -325,7 +325,7 @@ Filter documents containing a geographical point, confined within a polygon of a
 
 ![Illustration of geoPolygon](https://docs.kuzzle.io/geolocation/geoPolygon.png)
 
-A `geoPolygon` filter is described using an array of [geopoints]() (at least 3 points are needed).
+A `geoPolygon` filter is described using an array of [geopoints](https://docs.kuzzle.io/core/2/api/koncorde-filters-syntax/geo-space/#geopoints) (at least 3 points are needed).
 
 Koncorde automatically closes geopolygons.
 
@@ -540,7 +540,7 @@ The following filter validates the last two documents:
 
 The `regexp` filter matches attributes using either [RE2](https://github.com/google/re2) (by default), or [PCREs](https://en.wikipedia.org/wiki/Perl_Compatible_Regular_Expressions).
 
-See Koncorde's [constructor]() options to know how to choose the regexp engine.
+See Koncorde's [constructor](https://github.com/kuzzleio/koncorde/wiki/API-Reference#constructor) options to know how to choose the regexp engine.
 
 ### Syntax
 
