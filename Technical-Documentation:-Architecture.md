@@ -313,7 +313,7 @@ Find if a field or a value exists in an object or in an array.
 
 ### Algorithm
 
-Similar to `exact`, this matcher is also an easy one. 
+Similar to `equals`, this matcher is also an easy one. 
 
 **Object fields:**
 
