@@ -3,7 +3,8 @@ This module is a reverse-search engine.
 Instead of indexing data and searching for them using filters, Koncorde does the opposite: it indexes search filters, and returns the corresponding ones when presented with data.
 
 * an arbitrary large number of filters can be registered and indexed;
-* whenever data are submitted to Koncorde, it returns the list of indexed filters matching them.
+* whenever data are submitted to Koncorde, it returns the list of indexed filters matching them;
+* Koncorde's [filter syntax](https://github.com/kuzzleio/koncorde/wiki/Filter-Syntax) supports a variety of different matchers
 
 Koncorde can be used in a variety of ways. For instance:
 
