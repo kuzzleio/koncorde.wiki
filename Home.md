@@ -74,6 +74,6 @@ Koncorde is compatible with either Javascript or Typescript projects.
 To install:
 
 ```
-npm install --save koncorde
+npm install koncorde
 ```
 
