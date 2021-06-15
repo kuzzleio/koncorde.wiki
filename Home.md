@@ -47,22 +47,20 @@ const filter = {
 
 const filterId = engine.register(filter);
 
-// Filter Identifiers are stable, more on that in the appropriate
-// chapter.
-// Prints '869dd9dd65290278ce2a847650313761'
+// Filter Identifiers are seeded. Given the same seed (to be provided to the
+// constructor), then the filter IDs stay stable.
 console.log(`Filter identifier: ${filterId}`);
 
-// *** Now, let's test data with our engine ***
-
-// Returns an empty array (distance is greater than 500m)
+// No match found, returns an empty array (distance is greater than 500m)
 console.log(engine.test({ position: { lat: 43.6073913, lon: 5.7 } }));
 
-// Returns: ['869dd9dd65290278ce2a847650313761']
+// Point within the filter's scope: returns the list of matched filters
+// Here we registered just one of them, so the array contains only 1 filter ID
 console.log(engine.test({ position: { lat: 43.608, lon: 3.905 } }));
 
-
-// Returns an empty array (the geopoint is not stored in a "position" field)
-console.log(engine.test({ point: { lat: 43.608, lon: 3.905 } }));
+// No match found, returns an empty array 
+// (the geopoint in the provided data is not stored in the tested field)
+console.log(engine.test({ not_position: { lat: 43.608, lon: 3.905 } }));
 ```
 
 ## Install
